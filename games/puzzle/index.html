@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Ortak Yapboz · İkili Oyunlar</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <style>
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    header {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; background: var(--panel); border-bottom: 1px solid #2e2a47; z-index: 5;
+    }
+    header .title { font-weight: 800; font-size: 18px; margin-right: 6px; text-decoration: none; color: var(--text); }
+    header .spacer { flex: 1; }
+    header .stat { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+    header .stat b { color: var(--text); }
+    #stage { flex: 1; position: relative; min-height: 0; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+    label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 14px; cursor: pointer; }
+    #win h2 { font-size: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="title" href="../../">🧩 Ortak Yapboz</a>
+    <span id="status" class="pill wait"><span class="dot"></span><span id="statusText">Bağlanıyor…</span></span>
+    <button id="inviteBtn" class="primary">🔗 Davet linkini kopyala</button>
+    <span class="spacer"></span>
+    <span class="stat">⏱ <b id="timer">00:00</b></span>
+    <span class="stat">Parça <b id="progress">0/0</b></span>
+    <label class="chk"><input type="checkbox" id="ghost"> Rehber resim</label>
+    <select id="size" title="Parça sayısı">
+      <option value="4x3">12 parça</option>
+      <option value="6x4" selected>24 parça</option>
+      <option value="8x6">48 parça</option>
+      <option value="12x8">96 parça</option>
+      <option value="15x10">150 parça</option>
+    </select>
+    <button id="newBtn">Yeni yapboz</button>
+  </header>
+
+  <div id="stage"><canvas id="cv"></canvas></div>
+
+  <!-- İsim -->
+  <div id="nameModal" class="modal-bg hidden">
+    <div class="modal">
+      <h2>Adın ne?</h2>
+      <p>Arkadaşın imlecinin yanında bu ismi görecek.</p>
+      <form id="nameForm" class="row">
+        <input id="nameInput" maxlength="16" placeholder="Örn. Buğra" autocomplete="off" required>
+        <button class="primary">Tamam</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Davet -->
+  <div id="inviteModal" class="modal-bg hidden">
+    <div class="modal">
+      <h2>Odan hazır 🎉</h2>
+      <p>Bu linki arkadaşına gönder. Açtığı anda aynı yapbozda buluşacaksınız.</p>
+      <div class="row">
+        <input id="inviteInput" readonly>
+        <button id="copyBtn" class="primary">Kopyala</button>
+      </div>
+      <p style="margin:14px 0 0;font-size:14px">Beklerken başlayabilirsin, gelince her şeyi görecek.
+        <a href="#" id="closeInvite">Kapat</a></p>
+    </div>
+  </div>
+
+  <!-- Bitti -->
+  <div id="win" class="modal-bg hidden">
+    <div class="modal" style="text-align:center">
+      <h2>Tamamlandı! 🎊</h2>
+      <p id="winText"></p>
+      <button id="againBtn" class="primary">Yeni yapboz</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script type="module" src="puzzle.js"></script>
+</body>
+</html>
